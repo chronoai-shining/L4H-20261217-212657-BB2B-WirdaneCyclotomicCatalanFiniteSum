@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-212657-BB2B-WirdaneCyclotomicCatalanFiniteSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ba88f29154f4bc73f7a1a0c9dc61296c6867e3c9c2ab9233838e6b9a300dd7d9",
+      "source": {
+        "revision": "40af32bc3811cffc29459c30352795d0f85b4772",
+        "path": "README.md",
+        "sha256": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0",
+        "authors": [
+          "Wirdane Youssouf"
+        ],
+        "locator": "Section 9, item (3), p. 9, with Section 6, pp. 7–8, and Equation (4), p. 2.",
+        "prior_credit": "Wirdane Youssouf defined the cyclotomic triangle and asked for explicit formulas in Section 9. The finite-sum formula follows by unrolling his Equation (4) and applying Theorem 3.3 to the equal-root specialization. Version 1 lists the cyclotomic follow-up [15] as in preparation."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, $0\\le k\\le n$, and $\\mu\\ge 1$, set $\\omega=\\exp(2\\pi\\mathrm{i}/\\mu)$. Prove the following finite-sum formula.\n\n$$\nC^{(\\mu)}_{n,k}\n=\\sum_{\\substack{0\\le j_1\\le\\cdots\\le j_n\\le k\\\\ j_i\\le i-1\\ (1\\le i\\le n)}}\n\\omega^{\\,\\sum_{i=1}^{n}(i-1-j_i)}.\n$$\n\nThe sum runs over integer sequences. At $k=n$ the bound on $j_n$ is redundant, giving the same sum as at $k=n-1$.",
+          "title": "A finite-sum formula for Wirdane’s cyclotomic Catalan triangle",
+          "value": "Formalize a nonrecursive finite evaluation for every positive root order and every entry, including the strict off-diagonal range and the diagonal boundary."
+        },
+        "zh": {
+          "statement": "对任意整数 $n\\ge 1$、$0\\le k\\le n$ 和 $\\mu\\ge 1$，令 $\\omega=\\exp(2\\pi\\mathrm{i}/\\mu)$。证明下列有限求和公式。\n\n$$\nC^{(\\mu)}_{n,k}\n=\\sum_{\\substack{0\\le j_1\\le\\cdots\\le j_n\\le k\\\\ j_i\\le i-1\\ (1\\le i\\le n)}}\n\\omega^{\\,\\sum_{i=1}^{n}(i-1-j_i)}.\n$$\n\n求和遍历满足上述条件的整数序列。当 $k=n$ 时，对 $j_n$ 的指标限制自动成立，因此与 $k=n-1$ 时的求和相同。",
+          "title": "Wirdane 的分圆 Catalan 三角形的有限求和公式",
+          "value": "对每个正整数阶数和每个三角形条目给出非递归的有限求值公式，涵盖全部严格非对角项及对角边界。"
+        }
+      }
+    }
+  }
 }
