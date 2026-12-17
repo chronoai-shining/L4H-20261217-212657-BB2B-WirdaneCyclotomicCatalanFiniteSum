@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size one, column zero, the two equal final columns and order one are included. Size zero and order zero lie outside the frozen statement.",
+      "clause": "parameter-domain",
+      "conclusion": "The equality covers the entire frozen range, including the first column, every strictly off-diagonal column and the diagonal.",
+      "definitions": "The target treats n as the permutation and sequence length, k as the cumulative column, and μ as both the root order and the number of residue classes.",
+      "dependencies": "The domain uses the natural-number order and the complex-valued definitions in the frozen target.",
+      "hypotheses": "The three implications impose 1 ≤ n, k ≤ n and 0 < μ. The type of k supplies 0 ≤ k. There is no additional arithmetic condition on μ.",
+      "nonvacuity": "Both size-one columns satisfy the hypotheses for every positive order and have one term of weight 1 on each side.",
+      "quantifiers": "The proposition universally quantifies over natural numbers n, k and μ. This represents exactly the integer parameters satisfying the displayed lower bounds.",
+      "scope_and_credit": "The row and column conventions follow Theorem 3.3 and Remark 2.3. The order is the positive integer parameter of the common-root evaluation in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 a 312-avoider starting with the maximum has a decreasing tail. At k = n−1 and k = n the positional cutoff admits every 312-avoider.",
+      "clause": "cumulative-312-family",
+      "conclusion": "The filter implements the union of maximum-position classes numbered zero through k in Definition 3.1.",
+      "definitions": "The forbidden triple has its second value below its third and its third below its first. The maximal value has one-based label n, so a position with that value satisfies i.val ≤ k exactly when the paper’s position is at most k+1.",
+      "dependencies": "Equiv.Perm and Finset.univ supply all permutations of the finite ordered type, and the decidable predicate supplies the filter.",
+      "hypotheses": "The indices are positions in a bijective permutation. In a positive row the maximum exists and has exactly one position.",
+      "nonvacuity": "The decreasing permutation always belongs to the family. At size three the list 312 is excluded by an explicit forbidden triple.",
+      "quantifiers": "The filter ranges over every permutation of Fin n. Pattern avoidance tests every ordered triple of positions, and the maximum-position condition tests every position.",
+      "scope_and_credit": "Wirdane’s Definition 3.1 gives the cumulative maximum-position family. Theorem 3.3 uses the same family for its inversion polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For μ = 1 every inversion is in the sole zero bucket. For μ > n the zero bucket is empty, as are all buckets for residues above n.",
+      "clause": "inversions-by-residue",
+      "conclusion": "The filtered cardinality for each remainder equals the corresponding inversion count of Definition 6.1. Summing those counts recovers the total number of inversions.",
+      "definitions": "The inversion filter tests an earlier position and a larger earlier value. Taking the remainder of that value plus one uses its one-based paper label. The remainder zero represents the paper’s index μ.",
+      "dependencies": "The counts use Finset.filter and Finset.card over Fin n × Fin n with the natural-number remainder of the larger label.",
+      "hypotheses": "Positive μ gives a genuine remainder class for every label, and one-based labels run from 1 through n.",
+      "nonvacuity": "For the descending permutation of size two and order three the sole inversion is in residue two, since its larger label is two.",
+      "quantifiers": "Each of the ordered position pairs is examined once, and each selected pair has exactly one residue in the range from zero to μ−1.",
+      "scope_and_credit": "The residue rule is the rule stated in Definition 6.1. The all-variable specialization only needs the resulting partition of inversions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At μ = 1 the root equals 1. At μ = 2 it equals −1 and the sum is the difference between even and odd inversion counts.",
+      "clause": "common-root-evaluation",
+      "conclusion": "This is Definition 6.2 at the tuple whose every coordinate equals ω. Combining the powers gives ω to the total inversion count, hence the value of the one-variable polynomial at ω.",
+      "definitions": "Complex.exp applied to 2π times the imaginary unit divided by μ is the specified root. The same base is used in every factor, with the residue count as its natural exponent.",
+      "dependencies": "Uses the complex exponential and finite powers and products, Definitions 6.1 and 6.2, the paragraph after Corollary 6.5, and Theorem 3.3.",
+      "hypotheses": "The order is positive, so the denominator is nonzero. Every inversion contributes to one factor and every empty class contributes a factor of 1.",
+      "nonvacuity": "At n = 2 and k = 1 the identity and transposition give weights 1 and ω. Their sum at order three retains a nontrivial root contribution.",
+      "quantifiers": "For each positive μ, the product includes all μ residue classes for every permutation in the cumulative family.",
+      "scope_and_credit": "Section 6 introduces the common-root evaluation before stating Conjecture 6.6. The evaluation itself is defined for each positive order and each column in the frozen range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 every sequence entry is zero. At k = n each entry is already at most n−1, giving the same permitted sequences as at k = n−1.",
+      "clause": "admissible-sequences",
+      "conclusion": "The filter enumerates the prescribed integer sequences exactly once. The last entry is the number of positions before the largest value in the associated permutation.",
+      "definitions": "The pointwise upper bounds are i.val and k, and the pairwise order condition is weak monotonicity. With paper indexing, i.val is i−1. The last-entry bound implies all pointwise k bounds by monotonicity.",
+      "dependencies": "Uses the finite function space, its enumeration and the natural order on Fin n. The mathematical correspondence comes from iterating the maximum-insertion argument of Theorem 3.3.",
+      "hypotheses": "The sequence is nonempty since n ≥ 1. Every allowed jᵢ lies in Fin n because jᵢ ≤ i−1 ≤ n−1.",
+      "nonvacuity": "For n = 3 and k = 1 the sequences are (0,0,0), (0,0,1) and (0,1,1), and all have permissible insertion positions.",
+      "quantifiers": "The sum ranges over functions Fin n → Fin n, giving one choice of nonnegative integer value for each of the n sequence positions.",
+      "scope_and_credit": "The bounds express the sequence formula derived during the import by expanding Equation (4) with the diagonal equality of Remark 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the exponent is n(n−1)/2. At k = n the term set is the same as at k = n−1, matching the diagonal convention of Remark 2.3.",
+      "clause": "finite-sum-identity",
+      "conclusion": "Iterated maximum deletion and reinsertion give a bijection between the two index families. The total inversion count is the sum of the insertion gaps, so the two finite sums agree term by term after the residue powers are combined.",
+      "definitions": "Insertion of value i after jᵢ existing entries adds i−1−jᵢ inversions. Lean sums the same gaps, using natural subtraction on terms whose minuend is at least the subtrahend.",
+      "dependencies": "Equation (4) gives the recurrence for the resulting polynomials, with weight q raised to n−k−1 when the final index is k below the diagonal. The proof also uses the common-root partition and the insertion argument in Theorem 3.3.",
+      "hypotheses": "The sequence bounds make all gaps nonnegative. When maxima are inserted in order, the weak increase of the positions makes the suffix after each insertion decreasing.",
+      "nonvacuity": "Exact enumeration for sizes one through seven gave identical inversion-exponent multiplicities at every column, including the diagonal and the strictly off-diagonal columns.",
+      "quantifiers": "The proposition asserts a complex equality for each admissible size, column and order. The inner exponent ranges over every sequence position.",
+      "scope_and_credit": "Section 9 supplies the request and the import supplies the finite-sum expression and its derivation. Conjecture 6.6 asserts a separate binomial value, and [15] is listed as in preparation in v1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f980dd05e20e5b093cd4f1ece8d7377114ea8d8dd5ce26912f97748faa63e25",
+  "repository": "lean4human/L4H-20261217-212657-BB2B-WirdaneCyclotomicCatalanFiniteSum",
+  "reviewer_operation": "site-review-UnjUJb351N2nsqgZbdFxqsI3JIZbPurU5A51f3XTvOU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The local arXiv:2605.14682v1 text and HTML agree on Wirdane Youssouf as sole author, the 14 May 2026 version, and the cited results. Section 9 item (3), p. 9, asks for explicit formulas for C indexed by n, k and μ and refers to Conjecture 6.6 in parentheses. I read its general wording as allowing the frozen nonrecursive finite-sum answer for the full triangle. The conjecture itself is the separate diagonal assertion μ divides n+1 implies the value is one over μ times the binomial coefficient with upper argument n+1 and lower argument (n+1)/μ. For n = k = 2 and μ = 3, the finite sum is 1 + ω and the conjectured number is 1. The Section 6 specialization on p. 8 sets every coordinate of the Definition 6.2 weight tuple to the same ω = exp(2πi/μ), with Definitions 3.1 and 6.1 providing the cumulative family and the larger-value residue classes. The classes partition the inversions, so the weighted entry is the one-variable inversion polynomial of Theorem 3.3 evaluated at ω. For the written import derivation, successively delete the current maximum from a 312-avoider and record its zero-based position jᵢ at each size i. The tail after the maximum decreases. On deletion, the next maximum is either in the prefix or first in that tail, giving jᵢ₋₁ ≤ jᵢ. Conversely, inserting the new maximum after jᵢ entries of the previous permutation leaves a decreasing suffix because jᵢ ≥ jᵢ₋₁. This preserves avoidance, and the new maximum contributes exactly i−1−jᵢ inversions. The cumulative condition is jₙ ≤ k. This also explains Equation (4) by splitting sequences at jₙ = k for 1 ≤ k < n and using the all-zero base column and Remark 2.3 at the diagonal. The sequence formula and this derivation are import work based on the paper’s proved insertion argument. Sections 6–8 and bibliography entry [15] advertise a continuation and v1 lists it as in preparation. The stored and submitted English and Simplified Chinese agree on the statement, assumptions, authorship and citation roles. All 42 existing KaTeX fragments match the localized formula inputs, and each pair of displayed equations has identical MathML. The stored and submitted Lean inputs match FrozenTarget.lean byte for byte and its SHA-256 matches review-context.json. The review covers every clause of the frozen finite-sum statement by source inspection.",
+  "source_digest": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0",
+  "target_id": "proposition"
+}

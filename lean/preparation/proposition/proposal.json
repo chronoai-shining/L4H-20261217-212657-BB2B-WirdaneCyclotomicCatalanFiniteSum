@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, $0\\le k\\le n$, and $\\mu\\ge 1$, set $\\omega=\\exp(2\\pi\\mathrm{i}/\\mu)$. Prove the following finite-sum formula.",
+      "id": "parameter-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k μ : ℕ, 1 ≤ n → k ≤ n → 0 < μ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S'_{n,k}(312)$ consist of the permutations of $\\{1,\\ldots,n\\}$ with no $a<b<c$ satisfying $\\pi_b<\\pi_c<\\pi_a$ and with maximum $n$ at a position at most $k+1$.",
+      "id": "cumulative-312-family",
+      "lean_fragment": "def wirdaneAvoids312 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i j l : Fin n, i < j → j < l → ¬ (π j < π l ∧ π l < π i)\n\ninstance {n : ℕ} (π : Equiv.Perm (Fin n)) : Decidable (wirdaneAvoids312 π) := by\n  unfold wirdaneAvoids312\n  infer_instance\n\ndef wirdaneCumulative312 (n k : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun π =>\n    wirdaneAvoids312 π ∧ (∀ i : Fin n, (π i).val + 1 = n → i.val ≤ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le r\\le \\mu$, let $\\operatorname{inv}_r(\\pi)$ count the inversions $a<b$ with $\\pi_a>\\pi_b$ and $\\pi_a\\equiv r\\pmod\\mu$. Here $r=\\mu$ represents residue zero.",
+      "id": "inversions-by-residue",
+      "lean_fragment": "def wirdaneInversionPairs {n : ℕ} (π : Equiv.Perm (Fin n)) : Finset (Fin n × Fin n) :=\n  Finset.univ.filter fun ij => ij.1 < ij.2 ∧ π ij.2 < π ij.1\n\n/-- The larger value is given its one-based label. Residue zero represents index μ. -/\ndef wirdaneInversionResidue {n : ℕ} (π : Equiv.Perm (Fin n)) (μ : ℕ)\n    (ij : Fin n × Fin n) : ℕ :=\n  ((π ij.1).val + 1) % μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equal-root specialization of Definitions 6.1 and 6.2 is\n\n$$\nC^{(\\mu)}_{n,k}\n=\\sum_{\\pi\\in S'_{n,k}(312)}\\prod_{r=1}^{\\mu}\\omega^{\\operatorname{inv}_r(\\pi)}.\n$$",
+      "id": "common-root-evaluation",
+      "lean_fragment": "noncomputable def wirdaneCyclotomicRoot (μ : ℕ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (μ : ℂ))\n\n/-- Definitions 6.1 and 6.2 evaluated at the same complex root in each variable. -/\nnoncomputable def wirdaneCyclotomicEntry (n k μ : ℕ) : ℂ :=\n  ∑ π ∈ wirdaneCumulative312 n k,\n    ∏ r ∈ Finset.range μ, wirdaneCyclotomicRoot μ ^\n      ((wirdaneInversionPairs π).filter fun ij => wirdaneInversionResidue π μ ij = r).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\sum_{\\substack{0\\le j_1\\le\\cdots\\le j_n\\le k\\\\ j_i\\le i-1\\ (1\\le i\\le n)}}\n\\omega^{\\,\\sum_{i=1}^{n}(i-1-j_i)}.\n$$\n\nThe sum runs over integer sequences. At $k=n$ the bound on $j_n$ is redundant, giving the same sum as at $k=n-1$.",
+      "id": "admissible-sequences",
+      "lean_fragment": "/-- For a weakly increasing sequence, bounding each entry by `k` bounds its last entry by `k`. -/\nnoncomputable def wirdaneAdmissibleIndices (n k : ℕ) : Finset (Fin n → Fin n) :=\n  Finset.univ.filter fun j =>\n    (∀ i : Fin n, j i ≤ i ∧ (j i).val ≤ k) ∧\n      (∀ a b : Fin n, a ≤ b → j a ≤ j b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC^{(\\mu)}_{n,k}\n=\\sum_{\\substack{0\\le j_1\\le\\cdots\\le j_n\\le k\\\\ j_i\\le i-1\\ (1\\le i\\le n)}}\n\\omega^{\\,\\sum_{i=1}^{n}(i-1-j_i)}.\n$$",
+      "id": "finite-sum-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k μ : ℕ, 1 ≤ n → k ≤ n → 0 < μ →\n    wirdaneCyclotomicEntry n k μ =\n      ∑ j ∈ wirdaneAdmissibleIndices n k,\n        wirdaneCyclotomicRoot μ ^ (∑ i : Fin n, (i.val - (j i).val))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40af32bc3811cffc29459c30352795d0f85b4772",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement gives a nonrecursive sum over weakly increasing sequences for every positive root order and every column from the first through the diagonal. The insertion position of each new maximum determines how many inversions it contributes. Giving each residue class the same root makes each summand a power determined by the total number of inversions.",
+      "credit": "Wirdane Youssouf is the sole author of the paper and supplied the question, the cyclotomic specialization, the recurrence, and the maximum-insertion argument. The finite sequence formula was derived during the Lean4Human import from those results. Version 1 lists Wirdane’s continuation as in preparation.",
+      "motivation": "Wirdane’s cyclotomic triangle weights permutations that avoid the 312 pattern by evaluating the inversion weights at a common root of unity. Section 9 asks for explicit formulas for its entries. A sum over admissible insertion positions gives an evaluation directly from the row, column, and root order.",
+      "statement": "For every integer $n\\ge 1$, $0\\le k\\le n$, and $\\mu\\ge 1$, set $\\omega=\\exp(2\\pi\\mathrm{i}/\\mu)$. Prove the following finite-sum formula.\n\n$$\nC^{(\\mu)}_{n,k}\n=\\sum_{\\substack{0\\le j_1\\le\\cdots\\le j_n\\le k\\\\ j_i\\le i-1\\ (1\\le i\\le n)}}\n\\omega^{\\,\\sum_{i=1}^{n}(i-1-j_i)}.\n$$\n\nThe sum runs over integer sequences. At $k=n$ the bound on $j_n$ is redundant, giving the same sum as at $k=n-1$.",
+      "title": "A finite-sum formula for Wirdane’s cyclotomic Catalan triangle"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 陈述对每个正整数单位根阶数以及从首列到对角线的每一列，给出按弱递增序列求和的非递归公式。每次插入新最大元的位置决定新增逆序对的个数。各剩余类采用同一个单位根后，每一项的幂次由逆序对总数决定。",
+      "credit": "Wirdane Youssouf 是论文的唯一作者，提出了问题，给出了分圆特化、递推式和最大元插入论证。Lean4Human 导入时根据这些结果推导出有限序列求和公式。论文第一版将 Wirdane 的续篇列为撰写中。",
+      "motivation": "Wirdane 的分圆 Catalan 三角形对避免 312 模式的排列加权，并把各逆序权重都取为同一个单位根。论文第 9 节要求给出这些条目的显式公式。对符合条件的插入位置序列求和，可以直接由行号、列号和单位根的阶数求得条目的值。",
+      "statement": "对任意整数 $n\\ge 1$、$0\\le k\\le n$ 和 $\\mu\\ge 1$，令 $\\omega=\\exp(2\\pi\\mathrm{i}/\\mu)$。证明下列有限求和公式。\n\n$$\nC^{(\\mu)}_{n,k}\n=\\sum_{\\substack{0\\le j_1\\le\\cdots\\le j_n\\le k\\\\ j_i\\le i-1\\ (1\\le i\\le n)}}\n\\omega^{\\,\\sum_{i=1}^{n}(i-1-j_i)}.\n$$\n\n求和遍历满足上述条件的整数序列。当 $k=n$ 时，对 $j_n$ 的指标限制自动成立，因此与 $k=n-1$ 时的求和相同。",
+      "title": "Wirdane 的分圆 Catalan 三角形的有限求和公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-212657-BB2B-WirdaneCyclotomicCatalanFiniteSum",
+  "review_scope": {
+    "boundary_cases": "At n = 1 both columns are 1. At k = 0 the decreasing permutation and the all-zero sequence each give the common root to the power n(n−1)/2. At k = n the same terms occur as at k = n−1 on both sides. At μ = 1 the root is 1 and the equality reduces to the unweighted count. When μ > n unused residue factors are 1.",
+    "correspondence": {
+      "conclusion": "The common-root permutation sum equals a finite sum over integer sequences of length n with 0 ≤ j₁ ≤ ⋯ ≤ jₙ ≤ k and jᵢ ≤ i−1. Each summand is the common root raised to the sum of the gaps i−1−jᵢ.",
+      "correspondence": "Add one to Fin n value labels to recover one-based permutation values, and add one to position indices to recover one-based paper positions. Lean’s zero residue is the paper’s class μ. A function Fin n → Fin n records the length-n sequence, with the Lean position value i.val standing for i−1. Monotonicity makes the family of pointwise column bounds equivalent to the last-entry bound, and j i ≤ i makes natural subtraction exact.",
+      "definitions": "Use the cumulative family of 312-avoiding permutations from Definition 3.1. Count inversions by the residue of the larger one-based value and evaluate every variable at the same complex exponential of order μ. Take the sequence indices to be the zero-based insertion positions of successive maxima.",
+      "hypotheses": "The size is an integer n ≥ 1, the column an integer 0 ≤ k ≤ n, and the root order a positive integer μ. The equality includes all root orders, even those exceeding n, and needs no divisibility or cyclic-action hypothesis.",
+      "reviewer": "site-review-UnjUJb351N2nsqgZbdFxqsI3JIZbPurU5A51f3XTvOU",
+      "scope": "This is a finite-sum response to the general wording of Section 9, item (3), formalized for BB2B revision 1 under #82 and import #64. Conjecture 6.6 states a binomial evaluation for the diagonal under a divisibility condition. The paper supplies the insertion argument, and the import derives the displayed sequence formula.",
+      "source_statement": "Wirdane Youssouf, Combinatorial Study of the q-Catalan Triangle and Its Generalizations, arXiv:2605.14682v1, 14 May 2026. Section 9, item (3), p. 9, asks for explicit formulas for the cyclotomic entries and cites Conjecture 6.6 in parentheses. Definitions 6.1 and 6.2 and the specialization following Corollary 6.5, pp. 7–8, give the entries. Definition 2.2 with Equation (4), Remark 2.3 and Theorem 3.3, pp. 2–4, support the import’s particular formula."
+    },
+    "dependencies": "The frozen declarations use Mathlib’s finite permutations, function spaces, sums and products, natural remainders and the complex exponential. The mathematical derivation uses Definitions 3.1, 6.1 and 6.2, the all-variable specialization following Corollary 6.5, Equation (4), Remark 2.3 and the insertion bijection of Theorem 3.3. Reference [15] records the announced continuation.",
+    "domains": "All positive sizes, all integer columns from zero to the size inclusive, and all positive root orders. The sums range over cumulative 312-avoiding permutations and bounded weakly increasing integer sequences, respectively, with values in the complex numbers.",
+    "nonvacuity": "Every allowed column contains the decreasing permutation and the all-zero sequence. For n = 3 and k = 1 the inversion polynomial is q + q² + q³, giving −1 at order two. At n = 2 and k = 2 the polynomial is 1 + q, and order three is allowed.",
+    "preparer": "site-publication-40af32bc3811cffc29459c30352795d0f85b4772",
+    "reviewer": "site-review-UnjUJb351N2nsqgZbdFxqsI3JIZbPurU5A51f3XTvOU",
+    "source_sha256": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0",
+    "target_digest": "ba88f29154f4bc73f7a1a0c9dc61296c6867e3c9c2ab9233838e6b9a300dd7d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wirdane Youssouf"
+    ],
+    "locator": "Section 9, item (3), p. 9, with Section 6, pp. 7–8, and Equation (4), p. 2.",
+    "path": "README.md",
+    "prior_credit": "Wirdane Youssouf defined the cyclotomic triangle and asked for explicit formulas in Section 9. The finite-sum formula follows by unrolling his Equation (4) and applying Theorem 3.3 to the equal-root specialization. Version 1 lists the cyclotomic follow-up [15] as in preparation.",
+    "revision": "40af32bc3811cffc29459c30352795d0f85b4772",
+    "sha256": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0"
+  },
+  "source_digest": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0",
+  "sources": {
+    "README.md": {
+      "sha256": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.RingTheory.RootsOfUnity.Complex\n\nopen scoped BigOperators\n\ndef wirdaneAvoids312 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i j l : Fin n, i < j → j < l → ¬ (π j < π l ∧ π l < π i)\n\ninstance {n : ℕ} (π : Equiv.Perm (Fin n)) : Decidable (wirdaneAvoids312 π) := by\n  unfold wirdaneAvoids312\n  infer_instance\n\ndef wirdaneCumulative312 (n k : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun π =>\n    wirdaneAvoids312 π ∧ (∀ i : Fin n, (π i).val + 1 = n → i.val ≤ k)\n\ndef wirdaneInversionPairs {n : ℕ} (π : Equiv.Perm (Fin n)) : Finset (Fin n × Fin n) :=\n  Finset.univ.filter fun ij => ij.1 < ij.2 ∧ π ij.2 < π ij.1\n\n/-- The larger value is given its one-based label. Residue zero represents index μ. -/\ndef wirdaneInversionResidue {n : ℕ} (π : Equiv.Perm (Fin n)) (μ : ℕ)\n    (ij : Fin n × Fin n) : ℕ :=\n  ((π ij.1).val + 1) % μ\n\nnoncomputable def wirdaneCyclotomicRoot (μ : ℕ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (μ : ℂ))\n\n/-- Definitions 6.1 and 6.2 evaluated at the same complex root in each variable. -/\nnoncomputable def wirdaneCyclotomicEntry (n k μ : ℕ) : ℂ :=\n  ∑ π ∈ wirdaneCumulative312 n k,\n    ∏ r ∈ Finset.range μ, wirdaneCyclotomicRoot μ ^\n      ((wirdaneInversionPairs π).filter fun ij => wirdaneInversionResidue π μ ij = r).card\n\n/-- For a weakly increasing sequence, bounding each entry by `k` bounds its last entry by `k`. -/\nnoncomputable def wirdaneAdmissibleIndices (n k : ℕ) : Finset (Fin n → Fin n) :=\n  Finset.univ.filter fun j =>\n    (∀ i : Fin n, j i ≤ i ∧ (j i).val ≤ k) ∧\n      (∀ a b : Fin n, a ≤ b → j a ≤ j b)\n\n/-- A finite-sum formula for Section 9, item (3), of arXiv:2605.14682v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k μ : ℕ, 1 ≤ n → k ≤ n → 0 < μ →\n    wirdaneCyclotomicEntry n k μ =\n      ∑ j ∈ wirdaneAdmissibleIndices n k,\n        wirdaneCyclotomicRoot μ ^ (∑ i : Fin n, (i.val - (j i).val))\n",
+    "state": "preparing",
+    "target_digest": "ba88f29154f4bc73f7a1a0c9dc61296c6867e3c9c2ab9233838e6b9a300dd7d9"
+  },
+  "target_id": "proposition"
+}
