@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ba88f29154f4bc73f7a1a0c9dc61296c6867e3c9c2ab9233838e6b9a300dd7d9",
-      "source": {
-        "revision": "40af32bc3811cffc29459c30352795d0f85b4772",
-        "path": "README.md",
-        "sha256": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0",
-        "authors": [
-          "Wirdane Youssouf"
-        ],
-        "locator": "Section 9, item (3), p. 9, with Section 6, pp. 7–8, and Equation (4), p. 2.",
-        "prior_credit": "Wirdane Youssouf defined the cyclotomic triangle and asked for explicit formulas in Section 9. The finite-sum formula follows by unrolling his Equation (4) and applying Theorem 3.3 to the equal-root specialization. Version 1 lists the cyclotomic follow-up [15] as in preparation."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 1$, $0\\le k\\le n$, and $\\mu\\ge 1$, set $\\omega=\\exp(2\\pi\\mathrm{i}/\\mu)$. Prove the following finite-sum formula.\n\n$$\nC^{(\\mu)}_{n,k}\n=\\sum_{\\substack{0\\le j_1\\le\\cdots\\le j_n\\le k\\\\ j_i\\le i-1\\ (1\\le i\\le n)}}\n\\omega^{\\,\\sum_{i=1}^{n}(i-1-j_i)}.\n$$\n\nThe sum runs over integer sequences. At $k=n$ the bound on $j_n$ is redundant, giving the same sum as at $k=n-1$.",
@@ -35,7 +23,43 @@
           "title": "Wirdane 的分圆 Catalan 三角形的有限求和公式",
           "value": "对每个正整数阶数和每个三角形条目给出非递归的有限求值公式，涵盖全部严格非对角项及对角边界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n = 1 both columns are 1. At k = 0 the decreasing permutation and the all-zero sequence each give the common root to the power n(n−1)/2. At k = n the same terms occur as at k = n−1 on both sides. At μ = 1 the root is 1 and the equality reduces to the unweighted count. When μ > n unused residue factors are 1.",
+        "correspondence": {
+          "conclusion": "The common-root permutation sum equals a finite sum over integer sequences of length n with 0 ≤ j₁ ≤ ⋯ ≤ jₙ ≤ k and jᵢ ≤ i−1. Each summand is the common root raised to the sum of the gaps i−1−jᵢ.",
+          "correspondence": "Add one to Fin n value labels to recover one-based permutation values, and add one to position indices to recover one-based paper positions. Lean’s zero residue is the paper’s class μ. A function Fin n → Fin n records the length-n sequence, with the Lean position value i.val standing for i−1. Monotonicity makes the family of pointwise column bounds equivalent to the last-entry bound, and j i ≤ i makes natural subtraction exact.",
+          "definitions": "Use the cumulative family of 312-avoiding permutations from Definition 3.1. Count inversions by the residue of the larger one-based value and evaluate every variable at the same complex exponential of order μ. Take the sequence indices to be the zero-based insertion positions of successive maxima.",
+          "hypotheses": "The size is an integer n ≥ 1, the column an integer 0 ≤ k ≤ n, and the root order a positive integer μ. The equality includes all root orders, even those exceeding n, and needs no divisibility or cyclic-action hypothesis.",
+          "reviewer": "site-review-UnjUJb351N2nsqgZbdFxqsI3JIZbPurU5A51f3XTvOU",
+          "scope": "This is a finite-sum response to the general wording of Section 9, item (3), formalized for BB2B revision 1 under #82 and import #64. Conjecture 6.6 states a binomial evaluation for the diagonal under a divisibility condition. The paper supplies the insertion argument, and the import derives the displayed sequence formula.",
+          "source_statement": "Wirdane Youssouf, Combinatorial Study of the q-Catalan Triangle and Its Generalizations, arXiv:2605.14682v1, 14 May 2026. Section 9, item (3), p. 9, asks for explicit formulas for the cyclotomic entries and cites Conjecture 6.6 in parentheses. Definitions 6.1 and 6.2 and the specialization following Corollary 6.5, pp. 7–8, give the entries. Definition 2.2 with Equation (4), Remark 2.3 and Theorem 3.3, pp. 2–4, support the import’s particular formula."
+        },
+        "dependencies": "The frozen declarations use Mathlib’s finite permutations, function spaces, sums and products, natural remainders and the complex exponential. The mathematical derivation uses Definitions 3.1, 6.1 and 6.2, the all-variable specialization following Corollary 6.5, Equation (4), Remark 2.3 and the insertion bijection of Theorem 3.3. Reference [15] records the announced continuation.",
+        "domains": "All positive sizes, all integer columns from zero to the size inclusive, and all positive root orders. The sums range over cumulative 312-avoiding permutations and bounded weakly increasing integer sequences, respectively, with values in the complex numbers.",
+        "evidence": {
+          "audit_sha256": "3ea06f6787a978a9ab68dcf4bdc225a3a9459a6535b731838ae3627aa8003491",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f980dd05e20e5b093cd4f1ece8d7377114ea8d8dd5ce26912f97748faa63e25"
+        },
+        "nonvacuity": "Every allowed column contains the decreasing permutation and the all-zero sequence. For n = 3 and k = 1 the inversion polynomial is q + q² + q³, giving −1 at order two. At n = 2 and k = 2 the polynomial is 1 + q, and order three is allowed.",
+        "preparer": "site-publication-40af32bc3811cffc29459c30352795d0f85b4772",
+        "reviewer": "site-review-UnjUJb351N2nsqgZbdFxqsI3JIZbPurU5A51f3XTvOU",
+        "source_sha256": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0",
+        "target_digest": "ba88f29154f4bc73f7a1a0c9dc61296c6867e3c9c2ab9233838e6b9a300dd7d9"
+      },
+      "source": {
+        "authors": [
+          "Wirdane Youssouf"
+        ],
+        "locator": "Section 9, item (3), p. 9, with Section 6, pp. 7–8, and Equation (4), p. 2.",
+        "path": "README.md",
+        "prior_credit": "Wirdane Youssouf defined the cyclotomic triangle and asked for explicit formulas in Section 9. The finite-sum formula follows by unrolling his Equation (4) and applying Theorem 3.3 to the equal-root specialization. Version 1 lists the cyclotomic follow-up [15] as in preparation.",
+        "revision": "40af32bc3811cffc29459c30352795d0f85b4772",
+        "sha256": "d90249a60c99cb60bdf4fb4978ef3a74afcc2c3bd1e4cf8e38ca7e6e270ed2e0"
+      },
+      "state": "ready",
+      "target_digest": "ba88f29154f4bc73f7a1a0c9dc61296c6867e3c9c2ab9233838e6b9a300dd7d9"
     }
   }
 }
